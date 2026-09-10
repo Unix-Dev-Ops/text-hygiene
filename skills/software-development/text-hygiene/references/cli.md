@@ -2,7 +2,7 @@
 
 Both tools share the same shape. Neither requires extra packages.
 
-Default write (when you do not pass `-n` / `--dry-run` and do not pass `-i` / `--in-place`) is a **sibling** file, not an overwrite:
+Hermes slash `/text-hygiene filename.md` always follows with `--in-place` after dry-run (that is skill law, not the CLI default). The CLI default without `-n`/`-i` is still a **sibling** file if you invoke the scripts by hand:
 
 - watermarks -> `*.dewatermarked.<ext>`
 - dashes -> `*.normalized.<ext>`

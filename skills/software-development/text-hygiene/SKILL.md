@@ -1,7 +1,7 @@
 ---
 name: text-hygiene
 description: "Use when doing a final text-hygiene pass on data files."
-version: 1.0.0
+version: 1.1.0
 author: Vituvo
 license: MIT
 platforms: [linux, macos]
@@ -24,9 +24,18 @@ This is **not** a rewriter. Wording is never paraphrased. If a character should 
 Slash (after this skill is installed under `~/.hermes/skills/`): **`/text-hygiene`**
 
 ```text
-/text-hygiene
-/text-hygiene dry-run ~/.hermes/projects/example/docs
+/text-hygiene filename.md
+/text-hygiene dry-run filename.md
+/text-hygiene /absolute/path/notes.yaml
 ```
+
+**Named file = in-place.** `/text-hygiene filename.md` (or any path to an allowed data file) **is** the authorization to `--in-place` that file. Do not write `*.dewatermarked.*` / `*.normalized.*` siblings for a named file. Dry-run still runs first so the Summary counts exist; then both tools write `--in-place` in order (watermarks, then dashes).
+
+`dry-run` / `--dry-run` in the instruction: stop after the reports. Do not write.
+
+No path: ask for the file. Do not guess.
+
+Directory target: recurse with `-r` only if they asked. Named-file in-place does **not** auto-apply to a whole tree unless they named the directory and said to process it.
 
 ## When to use
 
@@ -70,11 +79,11 @@ Full CLI tables: [`references/cli.md`](references/cli.md). Unicode classes: [`re
    python3 <skill-dir>/scripts/normalize-dashes.py <target> [-r] --dry-run
    ```
 3. **Read the Summary block.** Both tools print colored before/after per changed line and counts. Do not skip this. "Clean" without counts is a lie.
-4. **Write mode.** Default is a sibling file (`*.dewatermarked.<ext>` then `*.normalized.<ext>`), not `--in-place`. `--in-place` only after the user authorizes it **in that turn**, and never against a protected `sources/` tree.
-5. **Report exact numbers** to the user: files scanned, files changed, replacements by category. Zero is a valid result; still report it.
+4. **Write mode for a named file.** After the dry-run Summary, run both tools with `--in-place` on that same path (watermarks, then dashes). The slash plus a filename is the yes. Sibling writes are the exception (only if the user asks for siblings). Never `--in-place` a protected `sources/` (or checksummed upstream) tree without an extra yes that turn.
+5. **Report exact numbers** to the user: files scanned, files changed, replacements by category, then confirm the original path was overwritten. Zero is a valid result; still report it.
 6. **Do not claim source-verification** for collapsed-hyphen compounds. If `normalize-dashes.py` cannot tell a real compound from a smashed em dash, say so and stop.
 
-Default with neither `-n` nor `-i` is also a report-only dry run. Prefer passing `--dry-run` anyway so the intent is obvious in the transcript.
+Prefer passing `--dry-run` on the first pair of commands so the transcript shows intent, then `--in-place` for the write pair.
 
 ## What each tool does
 
@@ -101,7 +110,7 @@ Default with neither `-n` nor `-i` is also a report-only dry run. Prefer passing
 ## Hard gates
 
 1. Stdlib only. No `pip install`.
-2. No `--in-place` without an explicit yes that turn.
+2. Named file via `/text-hygiene path` is `--in-place` (that invocation is the yes). Still no `--in-place` on `sources/` / vendor / checksummed originals without an extra yes that turn. `dry-run` in the instruction cancels the write.
 3. Never add `.py` / `.sh` / `.js` via `--extensions` for the dash pass.
 4. No secrets in output. Do not copy live datasets into this skill repo.
 5. Disk evidence after any write (path + size, or the tool Summary).
@@ -127,4 +136,5 @@ Then a dry-run against a throwaway file that contains an em dash and a zero-widt
 
 ## Version
 
+- **1.1.0** - `/text-hygiene filename.md` always in-place on that file (dry-run first, then `--in-place`). `dry-run` in the args skips the write.
 - **1.0.0** - Public Hermes skill. Bundles the two CLIs plus `_terminal_style.py`. Import resolution is skill-local first.

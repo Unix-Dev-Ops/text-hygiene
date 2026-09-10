@@ -6,7 +6,7 @@
 
 > Final-pass cleanup for prose and data files: strip hidden Unicode / AI watermarks, then collapse em/en dashes to ASCII hyphens.
 
-**Current skill version: v1.0.0**
+**Current skill version: v1.1.0**
 
 This is a **Hermes Agent skill**. It is a **mechanical** pass, not a rewriter. Wording is never paraphrased.
 
@@ -35,8 +35,10 @@ In a Hermes session:
 
 ```text
 /reload-skills
-/text-hygiene
+/text-hygiene filename.md
 ```
+
+A named file is **in-place**. `dry-run` in the args reports only.
 
 Requires **Python 3.10+**. Stdlib only. No pip.
 
