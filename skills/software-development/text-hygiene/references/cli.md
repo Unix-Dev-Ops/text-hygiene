@@ -2,7 +2,7 @@
 
 Both tools share the same shape. Neither requires extra packages.
 
-Hermes slash `/text-hygiene filename.md` always follows with `--in-place` after dry-run (that is skill law, not the CLI default). The CLI default without `-n`/`-i` is still a **sibling** file if you invoke the scripts by hand:
+Hermes slash `/text-hygiene filename.md` runs `--in-place` on **one regular file** after dry-run. Never `-r --in-place`. Directories are dry-run only. Hand-invoked CLI without `-n`/`-i` still writes siblings:
 
 - watermarks -> `*.dewatermarked.<ext>`
 - dashes -> `*.normalized.<ext>`

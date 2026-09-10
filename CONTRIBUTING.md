@@ -36,7 +36,7 @@ git push -u origin HEAD
 
 | File | Current |
 | --- | --- |
-| Skill (`SKILL.md`) | 1.1.0 |
+| Skill (`SKILL.md`) | 1.2.0 |
 | `normalize-dashes.py` | 1.8 (skill-local import) |
 | `strip-unicode-watermarks.py` | 1.1 (skill-local import) |
 
