@@ -2,7 +2,7 @@
 #
 # Author: Claude ==========================================================
 # Date  : Aug 14, 2026 ====================================================
-# Ver   : 1.1 ==============================================================
+# Ver   : 1.2 ==============================================================
 # Name  : strip-unicode-watermarks.py =====================================
 # Define: Detect and strip invisible Unicode characters used as AI ========
 #         provenance/steganographic watermarks in text-based files ========
@@ -130,6 +130,7 @@ CATEGORY_LABELS = {
     "variation_selector": "variation selector",
     "tag_character": "Unicode Tag block",
     "exotic_space": "exotic space",
+    "carriage_return": "carriage return",
 }
 
 EMOJI_ISH_RANGES = (
@@ -300,6 +301,9 @@ def normalize_line(
 
     out: list[str] = []
     counts: Counter = Counter()
+    if line_ending in ("\r\n", "\r"):
+        counts["carriage_return"] += 1
+        line_ending = "\n"
     chars = list(text)
     for i, ch in enumerate(chars):
         cp = ord(ch)

@@ -15,8 +15,9 @@ This repo ships a **Hermes skill** plus two stdlib Python CLIs. Keep `SKILL.md` 
 3. **Stdlib only.** No new PyPI dependency without an issue and an explicit maintainer yes.
 4. **One concern per PR.**
 5. **Verify** - `SKILL.md` stays valid YAML frontmatter (`name`, `description` starting with `Use when`, `version`, `license`). Description must fit Hermes' short index budget (one sentence, period at the end).
-6. **No em dashes** in skill prose (house style: ASCII hyphen).
-7. After editing Python: `python3 -m py_compile` on every touched `.py`. Prefer a dry-run against a fixture that contains an em dash and a zero-width space.
+6. **No em dashes** in skill prose. Use a hyphen.
+7. **Paths** - Write `~/.hermes`, never a home-directory username.
+8. After editing Python: `python3 -m py_compile` on every touched `.py`. Prefer a dry-run against a fixture that contains an em dash and a zero-width space.
 
 ## Workflow
 

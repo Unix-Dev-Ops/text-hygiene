@@ -1,7 +1,7 @@
 ---
 name: text-hygiene
 description: "Use when doing a final text-hygiene pass on data files."
-version: 1.2.0
+version: 1.3.0
 author: Vituvo
 license: MIT
 platforms: [linux, macos]
@@ -97,6 +97,7 @@ Prefer passing `--dry-run` on the first pair of commands so the transcript shows
 | Variation selectors | strip, except VS15/16 next to emoji |
 | ZWJ / ZWNJ | strip, except next to emoji |
 | Exotic spaces (NBSP, en/em space, ideographic) | normalize to ASCII space |
+| Windows or old Mac line ending (`\r\n` or `\r`) | one Unix line ending (`\n`), counted as carriage return |
 
 `--strip-emoji-glue` also strips ZWJ/VS16 next to emoji. Only if the corpus should have **no** emoji.
 
@@ -136,6 +137,7 @@ Then a dry-run against a throwaway file that contains an em dash and a zero-widt
 
 ## Version
 
+- **1.3.0** - A Windows or old Mac line ending becomes one Unix line ending. The watermark summary counts each one as a carriage return. The dash pass does the same so it does not write the old ending back.
 - **1.2.0** - `--in-place` is one file only. Directories are dry-run at most, never overwritten in place.
 - **1.1.0** - `/text-hygiene filename.md` always in-place on that file (dry-run first, then `--in-place`). `dry-run` in the args skips the write.
 - **1.0.0** - Public Hermes skill. Bundles the two CLIs plus `_terminal_style.py`. Import resolution is skill-local first.

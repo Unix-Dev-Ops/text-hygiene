@@ -2,7 +2,7 @@
 #
 # Author: Vituvo ==========================================================
 # Date  : Jul 29, 2026 ====================================================
-# Ver   : 1.8 =============================================================
+# Ver   : 1.9 ==============================================================
 # Name  : normalize-dashes.py =============================================
 # Define: Normalize dashes and boundary ellipses in text-based files ======
 # =========================================================================
@@ -339,9 +339,13 @@ def normalize_line(
         text, line_ending = line[:-1], line[-1]
     else:
         text, line_ending = line, ""
+    carriage_returns = 0
+    if line_ending in ("\r\n", "\r"):
+        line_ending = "\n"
+        carriage_returns = 1
 
     if is_protected_line(text, skip_comments=skip_comments, skip_markup=skip_markup):
-        return line, 0
+        return f"{text}{line_ending}", carriage_returns
 
     def replace_dash(match: re.Match[str]) -> str:
         nonlocal replacements
@@ -359,7 +363,7 @@ def normalize_line(
 
     if not keep_ellipsis:
         normalized = ELLIPSIS_PATTERN.sub(replace_ellipsis, normalized)
-    return f"{normalized}{line_ending}", replacements
+    return f"{normalized}{line_ending}", replacements + carriage_returns
 
 
 # === File 'Discovery' ===
